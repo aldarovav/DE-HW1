@@ -1,4 +1,4 @@
-record_date | currency_code | value | valid_from | valid_to | is_current
-2026-11-21 | USD | 83.7995 | 2026-12-08 20:34:41.781403 | None | True
-2026-11-22 | USD | 84.5000 | 2026-12-08 20:40:28.534631 | None | True
+record_date | value | valid_from | valid_to | is_current
+2026-11-21 | 83.7995 | 2026-12-08 20:34:41.781403 | 2026-12-08 21:09:11.466647 | False
+2026-11-21 | 84.5000 | 2026-12-08 21:09:11.466647 | None | True
 Строк: 2

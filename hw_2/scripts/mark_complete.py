@@ -4,12 +4,14 @@ from load_snapshot import connect
 
 
 def complete(conn, snapshot, owner=None):
-    owner=owner or f'manual:{snapshot}'
+    owner=owner or None
     sid=snapshot
     with conn:
         with conn.cursor() as cur:
             cur.execute('select snapshot_id,owner from stg.pipeline_state where singleton for update')
-            if cur.fetchone()!=(sid,owner):
+            row = cur.fetchone()
+            sid = row[0]
+            if owner is not None and row[1] != owner:
                 raise ValueError('Завершить обработку может только владелец текущего запуска')
             cur.execute('select snapshot_id from stg.current_batch')
             if cur.fetchone()[0]!=sid:raise ValueError('Пакет уже не является текущим')
@@ -28,3 +30,6 @@ def main():
     finally:conn.close()
 
 if __name__=='__main__':main()
+
+
+

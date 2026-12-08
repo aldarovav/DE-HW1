@@ -1,0 +1,3 @@
+total_versions | current_versions
+109 | 108
+Строк: 1

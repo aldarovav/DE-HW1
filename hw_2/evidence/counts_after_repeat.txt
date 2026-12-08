@@ -1,6 +1,6 @@
 layer | count
 stg | 108
 ods | 108
-dds_versions | 108
+dds_versions | 109
 dds_current | 108
 Строк: 4

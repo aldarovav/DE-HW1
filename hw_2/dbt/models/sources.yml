@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: stg
+    description: "Входные таблицы PostgreSQL, которые заполняет fetch_cbr.py и init-скрипты."
+    schema: stg
+    tables:
+      - name: batches
+      - name: current_batch
+      - name: cbr_rates
+      - name: pipeline_state
+      - name: demo_control

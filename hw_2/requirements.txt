@@ -1,0 +1,4 @@
+dbt-core==1.9.8
+dbt-postgres==1.9.1
+boto3==1.38.46
+psycopg2-binary==2.9.10

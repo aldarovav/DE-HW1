@@ -1,0 +1,18 @@
+name: cbr
+config-version: 2
+profile: cbr
+require-dbt-version: [">=1.9.0", "<1.10.0"]
+model-paths: [models]
+snapshot-paths: [snapshots]
+macro-paths: [macros]
+test-paths: [data_tests]
+clean-targets: [target, logs]
+models:
+  cbr:
+    ods:
+      +schema: ods
+      +materialized: table
+      +post-hook: "analyze {{ this }}"
+    dds:
+      +schema: dds
+      +materialized: view

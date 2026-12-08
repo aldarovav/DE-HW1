@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+dbt/target/
+dbt/logs/
+.DS_Store
+
+dbt/dbt_packages/
+volumes/

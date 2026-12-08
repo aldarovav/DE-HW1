@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: ods_cbr_rates
+    description: "ODS: типизированные курсы валют текущего пакета ЦБ. Одна строка = валюта/дата."
+    columns:
+      - name: cbr_rate_key
+        description: "Бизнес-ключ: record_date || ':' || currency_code."
+        data_tests: [unique, not_null]
+      - name: record_date
+        description: "Дата установления курса."
+        data_tests: [not_null]
+      - name: currency_code
+        description: "Буквенный код валюты (USD, EUR, ...)."
+        data_tests: [not_null]
+      - name: value
+        description: "Значение курса в рублях."
+        data_tests: [not_null]
+
+  - name: fct_cbr_rates
+    description: "DDS: SCD2-история валют. Одна строка = версия состояния валюты на дату."
+    columns:
+      - name: version_key
+        description: "Ключ версии (dbt_scd_id)."
+        data_tests: [unique, not_null]
+      - name: cbr_rate_key
+        description: "Бизнес-ключ валюты на дату."
+        data_tests: [not_null]
+      - name: valid_from
+        description: "Начало действия версии."
+        data_tests: [not_null]
+
+  - name: current_cbr_rates
+    description: "DDS: только актуальные версии (is_current=true)."
+    columns:
+      - name: cbr_rate_key
+        description: "Бизнес-ключ валюты на дату."
+        data_tests: [unique, not_null]
+      - name: value
+        description: "Текущее значение курса."
+        data_tests: [not_null]

@@ -1,0 +1,12 @@
+
+[2026-12-08T20:46:47.548+0000] {subprocess.py:106} INFO - 20:46:47  2 of 19 START test demo_failure ................................................ [RUN]
+[2026-12-08T20:46:47.683+0000] {subprocess.py:106} INFO - 20:46:47  2 of 19 FAIL 1 demo_failure .................................................... [FAIL 1 in 0.13s]
+[2026-12-08T20:46:48.876+0000] {subprocess.py:106} INFO - 20:46:48  Completed with 1 error, 0 partial successes, and 0 warnings:
+[2026-12-08T20:46:48.877+0000] {subprocess.py:106} INFO - 20:46:48  Failure in test demo_failure (data_tests/demo_failure.sql)
+[2026-12-08T20:46:48.878+0000] {subprocess.py:106} INFO - 20:46:48    Got 1 result, configured to fail if != 0
+[2026-12-08T20:46:48.879+0000] {subprocess.py:106} INFO - 20:46:48    compiled code at /var/dbt/target/compiled/cbr/data_tests/demo_failure.sql
+[2026-12-08T20:46:48.880+0000] {subprocess.py:106} INFO - 20:46:48  Done. PASS=18 WARN=0 ERROR=1 SKIP=0 TOTAL=19
+[2026-12-08T20:46:49.309+0000] {taskinstance.py:3336} ERROR - Task failed with exception
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-08T20:46:49.317+0000] {taskinstance.py:1242} INFO - Marking task as FAILED. dag_id=cbr_rates_etl, task_id=dbt_build, run_id=manual__2026-12-08T20:46:33+00:00, execution_date=20261208T204633, start_date=20261208T204643, end_date=20261208T204649
+

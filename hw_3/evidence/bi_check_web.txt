@@ -1,0 +1,3 @@
+paid_orders | revenue | average_check
+257 | 77250.00 | 300.58
+Строк: 1

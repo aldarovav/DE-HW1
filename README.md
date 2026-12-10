@@ -1,5 +1,7 @@
 > **ДЗ2 hw_2/**: оркестрация пайплайна в Apache Airflow + dbt + SCD2.
 > См. [hw_2/README.md](hw_2/README.md). Источник ЦБ РФ сохранн из ДЗ1.
+> **ДЗ3 hw_3/**: аналитическая витрина `dm.cbr_daily` + дашборд Superset.
+> См. [hw_3/README.md](hw_3/README.md). Продолжение ЦБ-пайплайна ДЗ2.
 
 # HW1: REST API (ЦБ РФ) -> MinIO -> PostgreSQL
 
@@ -137,4 +139,6 @@ ON CONFLICT (record_date, currency_code) DO NOTHING
 - **Качество данных (Data Contracts):** Добавить валидацию схемы через `Pydantic` или `Great Expectations` перед записью в БД (например, проверка `value > 0`).
 - **Типизация:** Перейти к строгой типизации кода с использованием `pyproject.toml` и `mypy`.
 - **Потоковая ingestion:** Для real-time сценариев заменить пакетную выгрузку CSV на продюсирование событий в Kafka с последующей загрузкой через Kafka Connect.
+
+
 

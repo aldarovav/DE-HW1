@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: stg
+    schema: stg
+    tables:
+      - name: cbr_rates
+      - name: current_batch
+      - name: batches
+      - name: pipeline_state
+      - name: demo_control
+  - name: ods
+    schema: ods
+    tables:
+      - name: cbr_rates

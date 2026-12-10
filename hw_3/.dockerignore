@@ -1,0 +1,4 @@
+.env
+dbt/target
+dbt/logs
+output

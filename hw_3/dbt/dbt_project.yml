@@ -1,0 +1,24 @@
+name: shop_marts
+version: '1.0'
+config-version: 2
+profile: shop_marts
+require-dbt-version: [">=1.9.0", "<1.10.0"]
+model-paths: [models]
+snapshot-paths: [snapshots]
+test-paths: [tests]
+macro-paths: [macros]
+models:
+  shop_marts:
+    stg:
+      +schema: stg
+      +materialized: view
+    ods:
+      +schema: ods
+      +materialized: view
+    dds:
+      +schema: dds
+      +materialized: view
+    dm:
+      +schema: dm
+      +materialized: table
+      +post-hook: "grant usage on schema {{ this.schema }} to bi_reader; grant select on {{ this }} to bi_reader"

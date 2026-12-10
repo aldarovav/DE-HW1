@@ -1,0 +1,3 @@
+order_date | channel | paid_orders | revenue
+2026-11-28 | web | 29 | 8975.00
+Строк: 1

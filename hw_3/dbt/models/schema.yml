@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: stg_cbr_rates
+    description: "STG: типизация текущего пакета ЦБ, row_hash для SCD2."
+    columns:
+      - name: cbr_rate_key
+        data_tests: [unique, not_null]
+      - name: record_date
+        data_tests: [not_null]
+      - name: currency_code
+        data_tests: [not_null]
+      - name: value
+        data_tests: [not_null]
+  - name: ods_cbr_rates
+    description: "ODS: типизированный текущий срез курсов."
+    columns:
+      - name: cbr_rate_key
+        data_tests: [unique, not_null]
+  - name: fct_cbr_rates
+    description: "DDS: SCD2-история версий, is_current."
+    columns:
+      - name: version_key
+        data_tests: [unique, not_null]
+  - name: cbr_daily
+    description: "DM: витрина день × валюта, курс приведён к 1 единице."
+    columns:
+      - name: record_date
+        data_tests: [not_null]
+      - name: currency_code
+        data_tests: [not_null]
+      - name: value
+        data_tests: [not_null]

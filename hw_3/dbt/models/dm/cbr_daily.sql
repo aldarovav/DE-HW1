@@ -26,3 +26,7 @@ where 1=1
 {% endif %}
 window w as (partition by currency_code order by record_date)
 
+
+
+
+

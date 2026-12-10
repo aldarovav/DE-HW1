@@ -1,0 +1,7 @@
+currency_code | max_change_pct | max_vol
+HKD | 891.15 | 48.0191
+IRR | 597.50 | 28.7360
+BOB | 505.26 | 17.7167
+KRW | 18.24 | 3.2283
+KZT | 13.10 | 0.8470
+Строк: 5
